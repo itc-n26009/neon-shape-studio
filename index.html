@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NEON SHAPE STUDIO | GALAXY EDITION</title>
+    <link rel="stylesheet" href="shape.css" />
+    <script src="shape.js" defer></script>
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="branding">
+        <div class="eyebrow">CREATIVE ENGINE / PROJECT 03</div>
+        <h1>NEON SHAPE <span>STUDIO</span></h1>
+        <p>G A L A X Y &nbsp; E D I T I O N</p>
+      </div>
+      <div class="online">● SYSTEM ONLINE</div>
+    </header>
+
+    <section class="stats">
+      <div class="stat">
+        <span>OBJECTS</span>
+        <strong id="objectCount">00</strong>
+        <small>ACTIVE SHAPES</small>
+      </div>
+      <div class="stat">
+        <span>PERFORMANCE</span>
+        <strong id="fps">--</strong>
+        <small>FRAMES PER SECOND</small>
+      </div>
+      <div class="stat">
+        <span>ENGINE</span>
+        <strong id="engineStatus">READY</strong>
+        <small>PHYSICS SYSTEM</small>
+      </div>
+    </section>
+
+    <main class="workspace">
+      <aside class="panel">
+        <div class="section-title">01 / SHAPE TOOLS</div>
+
+        <div class="shape-tools">
+          <button class="shape-btn active" data-shape="circle">○<small>CIRCLE</small></button>
+          <button class="shape-btn" data-shape="rectangle">□<small>SQUARE</small></button>
+          <button class="shape-btn" data-shape="triangle">△<small>TRIANGLE</small></button>
+          <button class="shape-btn" data-shape="star">☆<small>STAR</small></button>
+          <button class="shape-btn" data-shape="hexagon">⬡<small>HEXAGON</small></button>
+          <button class="shape-btn" data-shape="heart">♡<small>HEART</small></button>
+        </div>
+
+        <div class="section-title">02 / PROPERTIES</div>
+
+        <label class="control">
+          <span>COLOR</span>
+          <input type="color" id="color" value="#a855f7" />
+        </label>
+
+        <div class="palette">
+          <button data-color="#a855f7" style="--swatch:#a855f7" aria-label="Purple"></button>
+          <button data-color="#22d3ee" style="--swatch:#22d3ee" aria-label="Cyan"></button>
+          <button data-color="#f472b6" style="--swatch:#f472b6" aria-label="Pink"></button>
+          <button data-color="#34d399" style="--swatch:#34d399" aria-label="Green"></button>
+          <button data-color="#facc15" style="--swatch:#facc15" aria-label="Yellow"></button>
+          <button data-color="#ffffff" style="--swatch:#ffffff" aria-label="White"></button>
+        </div>
+
+        <label class="control">
+          <span>SIZE <output id="sizeValue">40</output></span>
+          <input type="range" id="size" min="10" max="120" value="40" />
+        </label>
+
+        <label class="control">
+          <span>OPACITY <output id="opacityValue">80%</output></span>
+          <input type="range" id="opacity" min="10" max="100" value="80" />
+        </label>
+
+        <label class="control">
+          <span>ROTATION <output id="rotationValue">0°</output></span>
+          <input type="range" id="rotation" min="0" max="360" value="0" />
+        </label>
+
+        <label class="control">
+          <span>NEON GLOW <output id="glowValue">20</output></span>
+          <input type="range" id="glow" min="0" max="50" value="20" />
+        </label>
+
+        <div class="section-title">03 / EFFECTS</div>
+
+        <label class="toggle">浮遊アニメーション<input type="checkbox" id="floating" /></label>
+        <label class="toggle">物理演算・衝突<input type="checkbox" id="physics" /></label>
+        <label class="toggle">パーティクル<input type="checkbox" id="particles" checked /></label>
+        <label class="toggle">カーソルの残像<input type="checkbox" id="trail" checked /></label>
+        <label class="toggle">グリッド表示<input type="checkbox" id="grid" checked /></label>
+
+        <div class="section-title">04 / ENVIRONMENT</div>
+
+        <select id="background" aria-label="背景">
+          <option value="galaxy">GALAXY / 宇宙</option>
+          <option value="cyberpunk">CYBERPUNK / ネオン</option>
+          <option value="midnight">MIDNIGHT / 深夜</option>
+          <option value="void">VOID / 暗黒</option>
+        </select>
+      </aside>
+
+      <section class="stage" id="stage">
+        <div class="stage-header">
+          <span>● LIVE CANVAS</span>
+          <span>GALAXY SPACE / 01</span>
+        </div>
+
+        <div class="toolbar">
+          <button id="drawMode" class="active">✎ DRAW</button>
+          <button id="selectMode">✥ SELECT</button>
+          <button id="undo">↶ UNDO</button>
+          <button id="redo">↷ REDO</button>
+          <button id="fullscreen">⛶ FULLSCREEN</button>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="canvas" width="1920" height="700"></canvas>
+        </div>
+
+        <div class="canvas-info">
+          <span id="coordinates">X: 000 / Y: 000</span>
+          <span id="modeStatus">DRAW MODE</span>
+          <span>1920 × 700 PX</span>
+        </div>
+
+        <div class="actions">
+          <button id="random">✦ RANDOM × 10</button>
+          <button id="delete">DELETE SHAPE</button>
+          <button id="save">↓ SAVE PNG</button>
+          <button id="clear" class="danger">CLEAR ALL</button>
+        </div>
+
+        <div class="help">
+          DRAW：クリックで描画 ／ SELECT：図形を選択・移動
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      NEON SHAPE STUDIO // GALAXY EDITION // OBJECT ORIENTED JAVASCRIPT
+    </footer>
+  </body>
+</html>
